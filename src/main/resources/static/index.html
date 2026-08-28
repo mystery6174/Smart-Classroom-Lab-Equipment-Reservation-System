@@ -1,0 +1,496 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Smart Classroom & Lab Equipment Reservation System - IT Dept, KC College Thane</title>
+  <link rel="stylesheet" href="css/styles.css">
+  <link rel="icon" href="data:image/svg+xml,<svg xmlns=%22http://www.w3.org/2000/svg%22 viewBox=%220 0 100 100%22><text y=%22.9em%22 font-size=%2290%22>🏫</text></svg>">
+</head>
+<body>
+  <div class="app-container">
+
+    <!-- Sidebar Navigation -->
+    <aside class="sidebar">
+      <div class="sidebar-header">
+        <div class="brand-icon">💻</div>
+        <div>
+          <div class="brand-title">KC IT Reserve</div>
+          <div class="brand-subtitle">IT Dept - KC College, Thane</div>
+        </div>
+      </div>
+
+      <nav class="sidebar-nav">
+        <a href="#dashboard" class="nav-item active" data-view="dashboard">
+          <svg fill="none" stroke="currentColor" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" d="M4 6a2 2 0 012-2h2a2 2 0 012 2v2a2 2 0 01-2 2H6a2 2 0 01-2-2V6zM14 6a2 2 0 012-2h2a2 2 0 012 2v2a2 2 0 01-2 2h-2a2 2 0 01-2-2V6zM4 16a2 2 0 012-2h2a2 2 0 012 2v2a2 2 0 01-2 2H6a2 2 0 01-2-2v-2zM14 16a2 2 0 012-2h2a2 2 0 012 2v2a2 2 0 01-2 2h-2a2 2 0 01-2-2v-2z"/></svg>
+          <span>Dashboard</span>
+        </a>
+
+        <a href="#inventory" class="nav-item" data-view="inventory">
+          <svg fill="none" stroke="currentColor" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" d="M19 11H5m14 0a2 2 0 012 2v6a2 2 0 01-2 2H5a2 2 0 01-2-2v-6a2 2 0 012-2m14 0V9a2 2 0 00-2-2M5 11V9a2 2 0 012-2m0 0V5a2 2 0 012-2h6a2 2 0 012 2v2M7 7h10"/></svg>
+          <span>IT Catalog</span>
+        </a>
+
+        <a href="#calendar" class="nav-item" data-view="calendar">
+          <svg fill="none" stroke="currentColor" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" d="M8 7V3m8 4V3m-9 8h10M5 21h14a2 2 0 002-2V7a2 2 0 00-2-2H5a2 2 0 00-2 2v12a2 2 0 002 2z"/></svg>
+          <span>Calendar & Time Slots</span>
+        </a>
+
+        <a href="#approvals" class="nav-item" data-view="approvals" id="nav-approvals-link">
+          <svg fill="none" stroke="currentColor" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" d="M9 12l2 2 4-4m6 2a9 9 0 11-18 0 9 9 0 0118 0z"/></svg>
+          <span>Approval Portal</span>
+          <span class="nav-badge" id="pending-badge-count">0</span>
+        </a>
+
+        <a href="#my-bookings" class="nav-item" data-view="my-bookings">
+          <svg fill="none" stroke="currentColor" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" d="M12 8v4l3 3m6-3a9 9 0 11-18 0 9 9 0 0118 0z"/></svg>
+          <span>My Reservations</span>
+        </a>
+      </nav>
+
+      <!-- Logged In User Profile Card -->
+      <div class="user-profile-card">
+        <div class="user-profile-header">
+          <div class="user-avatar" id="current-user-avatar">HD</div>
+          <div class="user-info">
+            <div class="user-name" id="current-user-name">Head of Department</div>
+            <div class="user-role-tag" id="current-user-role">HOD IT Dept</div>
+          </div>
+        </div>
+        <button class="btn-secondary" style="width:100%; text-align:center; font-size:0.8rem;" id="btn-logout-trigger">
+          🔒 Switch Account / Log Out
+        </button>
+      </div>
+    </aside>
+
+    <!-- Main Content Area -->
+    <main class="main-wrapper">
+      
+      <!-- Top Header Bar -->
+      <header class="top-header">
+        <div class="header-title-group">
+          <h1 id="view-header-title">KC College Thane - IT Department Portal</h1>
+          <p id="view-header-subtitle">Smart Equipment & Lab Reservation System for IT Department</p>
+        </div>
+
+        <div class="header-actions">
+          <div class="system-status">
+            <span class="status-dot"></span>
+            <span>KCCOE IT Dept System Online</span>
+          </div>
+
+          <button class="btn-primary" id="btn-open-reserve-modal">
+            <svg fill="none" stroke="currentColor" width="18" height="18" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M12 4v16m8-8H4"/></svg>
+            <span>New Reservation</span>
+          </button>
+        </div>
+      </header>
+
+      <div class="content-area">
+
+        <!-- VIEW 1: OVERVIEW DASHBOARD -->
+        <section id="view-dashboard" class="view-section active">
+          <!-- Stat Cards -->
+          <div class="stats-grid">
+            <div class="stat-card">
+              <div class="stat-icon-wrapper icon-blue">🏫</div>
+              <div class="stat-info">
+                <h3 id="stat-total-resources">6</h3>
+                <p>IT Department Labs & Facilities</p>
+              </div>
+            </div>
+
+            <div class="stat-card">
+              <div class="stat-icon-wrapper icon-teal">⚡</div>
+              <div class="stat-info">
+                <h3 id="stat-available-resources">6</h3>
+                <p>Available IT Equipment</p>
+              </div>
+            </div>
+
+            <div class="stat-card">
+              <div class="stat-icon-wrapper icon-amber">⏳</div>
+              <div class="stat-info">
+                <h3 id="stat-pending-bookings">2</h3>
+                <p>Pending IT Requests</p>
+              </div>
+            </div>
+
+            <div class="stat-card">
+              <div class="stat-icon-wrapper icon-green">✅</div>
+              <div class="stat-info">
+                <h3 id="stat-approved-bookings">2</h3>
+                <p>Active IT Reservations</p>
+              </div>
+            </div>
+          </div>
+
+          <!-- Dashboard Row: Recent Activity & Quick Reserve Banner -->
+          <div class="table-card" style="margin-bottom: 32px;">
+            <div class="table-header">
+              <h2>Recent IT Department Reservation Requests</h2>
+              <button class="btn-secondary" onclick="app.switchView('approvals')">View All in Portal</button>
+            </div>
+            <table class="data-table">
+              <thead>
+                <tr>
+                  <th>Facility / Equipment</th>
+                  <th>Reserved By</th>
+                  <th>Time Slot</th>
+                  <th>Purpose / Project</th>
+                  <th>Status</th>
+                </tr>
+              </thead>
+              <tbody id="dashboard-recent-table-body">
+                <!-- Dynamically populated via JS -->
+              </tbody>
+            </table>
+          </div>
+        </section>
+
+        <!-- VIEW 2: EQUIPMENT CATALOG & INVENTORY -->
+        <section id="view-inventory" class="view-section">
+          <div class="filter-bar">
+            <div class="category-tabs" id="category-tabs-container">
+              <button class="tab-btn active" data-category="ALL">All IT Facilities</button>
+              <button class="tab-btn" data-category="SPECIALIZED_LAB">Specialized IT Labs</button>
+              <button class="tab-btn" data-category="PROJECTOR">Auditorium & Projectors</button>
+              <button class="tab-btn" data-category="WORKSTATION">GPU & Cloud Workstations</button>
+              <button class="tab-btn" data-category="VR_AR_KIT">VR/AR Kits</button>
+              <button class="tab-btn" data-category="SMARTBOARD">IT Smartboards</button>
+            </div>
+
+            <div style="display: flex; gap: 12px; align-items: center;">
+              <!-- Add New Facility Button (Visible to HOD, Professor, Lab Asst) -->
+              <button class="btn-primary" id="btn-open-add-facility-modal" style="background-color: var(--color-primary); font-size: 0.82rem; padding: 8px 14px;">
+                ➕ Add New Facility / Equipment
+              </button>
+
+              <div class="search-input-wrapper">
+                <svg class="search-icon" fill="none" stroke="currentColor" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M21 21l-6-6m2-5a7 7 0 11-14 0 7 7 0 0114 0z"/></svg>
+                <input type="text" id="inventory-search-input" class="search-input" placeholder="Search IT lab name, room, or specs...">
+              </div>
+            </div>
+          </div>
+
+          <div class="resources-grid" id="resources-grid-container">
+            <!-- Dynamically rendered resource cards -->
+          </div>
+        </section>
+
+        <!-- VIEW 3: INTERACTIVE CALENDAR & TIME SLOT GRID -->
+        <section id="view-calendar" class="view-section">
+          <div class="calendar-view-header">
+            <div class="date-controls">
+              <button class="btn-secondary" id="cal-btn-prev">← Previous Day</button>
+              <div class="date-display" id="cal-current-date-text">Today</div>
+              <button class="btn-secondary" id="cal-btn-next">Next Day →</button>
+              <input type="date" id="cal-date-picker" class="form-control" style="width: auto;">
+            </div>
+
+            <select id="cal-resource-filter" class="resource-picker-select">
+              <!-- Dynamically populated options -->
+            </select>
+
+            <div class="calendar-legend">
+              <div class="legend-item"><div class="legend-box bg-available"></div> Open Slot</div>
+              <div class="legend-item"><div class="legend-box bg-pending"></div> Pending</div>
+              <div class="legend-item"><div class="legend-box bg-booked"></div> Reserved</div>
+            </div>
+          </div>
+
+          <div class="slot-grid-container">
+            <table class="time-grid-table">
+              <thead>
+                <tr>
+                  <th style="width: 120px;">Time Slot</th>
+                  <th>KCCOE IT Department Schedule & Availability</th>
+                </tr>
+              </thead>
+              <tbody id="calendar-grid-body">
+                <!-- Dynamically generated 8 AM to 8 PM slots -->
+              </tbody>
+            </table>
+          </div>
+        </section>
+
+        <!-- VIEW 4: LAB ASSISTANT & FACULTY APPROVAL PORTAL -->
+        <section id="view-approvals" class="view-section">
+
+          <!-- Permission Matrix Info Banner -->
+          <div style="background: #EFF6FF; border: 1px solid #BFDBFE; color: #1E40AF; padding: 14px 18px; border-radius: var(--radius-md); margin-bottom: 20px; font-size: 0.85rem;">
+            <strong>🛡️ Role Approval Hierarchy Rules (IT Dept, KC College Thane):</strong>
+            <ul style="margin-left: 20px; margin-top: 6px;">
+              <li><strong>Head of Department (HOD)</strong>: Full authority to approve requests from IT Students, Faculty, and Staff.</li>
+              <li><strong>Lab Assistant</strong>: Authorized to approve requests for IT Students and Faculty.</li>
+              <li><strong>Faculty / Professor</strong>: Authorized to approve IT Student requests. <em>(Faculty requests require HOD or Lab Assistant approval).</em></li>
+              <li><strong>Student Lead</strong>: Can submit requests only; approval rights disabled.</li>
+            </ul>
+          </div>
+
+          <div class="table-card">
+            <div class="table-header">
+              <h2>IT Department Reservation Approval Portal</h2>
+              <div style="display: flex; gap: 8px;">
+                <button class="btn-secondary active" id="btn-filter-pending" onclick="app.filterApprovals('PENDING')">Pending Only</button>
+                <button class="btn-secondary" id="btn-filter-all" onclick="app.filterApprovals('ALL')">Show All</button>
+              </div>
+            </div>
+            <table class="data-table">
+              <thead>
+                <tr>
+                  <th>Req ID</th>
+                  <th>Facility / Equipment</th>
+                  <th>Applicant</th>
+                  <th>Time Slot</th>
+                  <th>Purpose</th>
+                  <th>Status</th>
+                  <th>Actions</th>
+                </tr>
+              </thead>
+              <tbody id="approvals-table-body">
+                <!-- Dynamically populated -->
+              </tbody>
+            </table>
+          </div>
+        </section>
+
+        <!-- VIEW 5: MY RESERVATIONS -->
+        <section id="view-my-bookings" class="view-section">
+          <div class="table-card">
+            <div class="table-header">
+              <h2>My Submitted IT Department Reservations</h2>
+            </div>
+            <table class="data-table">
+              <thead>
+                <tr>
+                  <th>Booking ID</th>
+                  <th>Facility / Equipment</th>
+                  <th>Time Slot</th>
+                  <th>Attendees</th>
+                  <th>Purpose / Project</th>
+                  <th>Status</th>
+                </tr>
+              </thead>
+              <tbody id="my-bookings-table-body">
+                <!-- Dynamically populated -->
+              </tbody>
+            </table>
+          </div>
+        </section>
+
+      </div>
+    </main>
+  </div>
+
+  <!-- AUTHENTICATION / LOGIN MODAL -->
+  <div class="modal-overlay active" id="login-modal">
+    <div class="modal-card" style="max-width: 480px;">
+      <div class="modal-header" style="background-color: var(--color-primary);">
+        <h3>🔐 KCCOE IT Department - Login Portal</h3>
+      </div>
+      <div class="modal-body">
+        <p style="font-size: 0.85rem; color: var(--color-text-secondary); margin-bottom: 20px;">
+          Select an IT Department account to log in and test role-based reservation approval & facility creation permissions:
+        </p>
+
+        <!-- Quick One-Click Login User Cards -->
+        <div style="display: flex; flex-direction: column; gap: 12px; margin-bottom: 20px;">
+
+          <div onclick="app.quickLogin('hod.it@kccoe.edu.in')" style="display: flex; align-items: center; justify-content: space-between; padding: 12px; border: 1px solid var(--color-border); border-radius: var(--radius-md); cursor: pointer; transition: var(--transition-fast); background: #F8FAFC;" onmouseover="this.style.borderColor='var(--color-accent)'" onmouseout="this.style.borderColor='var(--color-border)'">
+            <div style="display: flex; align-items: center; gap: 12px;">
+              <div style="width: 38px; height: 38px; border-radius: 50%; background: #1E293B; color: #FFF; font-weight: 700; display: flex; align-items: center; justify-content: center;">HD</div>
+              <div>
+                <div style="font-weight: 700; font-size: 0.9rem;">Head of Department</div>
+                <div style="font-size: 0.75rem; color: var(--color-accent); font-weight: 600;">👑 HOD - Information Technology</div>
+              </div>
+            </div>
+            <button class="btn-primary" style="padding: 6px 12px; font-size: 0.75rem;">Login as HOD</button>
+          </div>
+
+          <div onclick="app.quickLogin('faculty.it@kccoe.edu.in')" style="display: flex; align-items: center; justify-content: space-between; padding: 12px; border: 1px solid var(--color-border); border-radius: var(--radius-md); cursor: pointer; transition: var(--transition-fast); background: #F8FAFC;" onmouseover="this.style.borderColor='var(--color-accent)'" onmouseout="this.style.borderColor='var(--color-border)'">
+            <div style="display: flex; align-items: center; gap: 12px;">
+              <div style="width: 38px; height: 38px; border-radius: 50%; background: #0D9488; color: #FFF; font-weight: 700; display: flex; align-items: center; justify-content: center;">FC</div>
+              <div>
+                <div style="font-weight: 700; font-size: 0.9rem;">IT Faculty / Professor</div>
+                <div style="font-size: 0.75rem; color: #2563EB; font-weight: 600;">👩‍🏫 IT Faculty / Professor</div>
+              </div>
+            </div>
+            <button class="btn-primary" style="padding: 6px 12px; font-size: 0.75rem;">Login as Faculty</button>
+          </div>
+
+          <div onclick="app.quickLogin('labassistant.it@kccoe.edu.in')" style="display: flex; align-items: center; justify-content: space-between; padding: 12px; border: 1px solid var(--color-border); border-radius: var(--radius-md); cursor: pointer; transition: var(--transition-fast); background: #F8FAFC;" onmouseover="this.style.borderColor='var(--color-accent)'" onmouseout="this.style.borderColor='var(--color-border)'">
+            <div style="display: flex; align-items: center; gap: 12px;">
+              <div style="width: 38px; height: 38px; border-radius: 50%; background: #D97706; color: #FFF; font-weight: 700; display: flex; align-items: center; justify-content: center;">LA</div>
+              <div>
+                <div style="font-weight: 700; font-size: 0.9rem;">IT Lab Assistant</div>
+                <div style="font-size: 0.75rem; color: #D97706; font-weight: 600;">🛠️ IT Lab Assistant</div>
+              </div>
+            </div>
+            <button class="btn-primary" style="padding: 6px 12px; font-size: 0.75rem;">Login as Lab Asst</button>
+          </div>
+
+          <div onclick="app.quickLogin('student.it@kccoe.edu.in')" style="display: flex; align-items: center; justify-content: space-between; padding: 12px; border: 1px solid var(--color-border); border-radius: var(--radius-md); cursor: pointer; transition: var(--transition-fast); background: #F8FAFC;" onmouseover="this.style.borderColor='var(--color-accent)'" onmouseout="this.style.borderColor='var(--color-border)'">
+            <div style="display: flex; align-items: center; gap: 12px;">
+              <div style="width: 38px; height: 38px; border-radius: 50%; background: #16A34A; color: #FFF; font-weight: 700; display: flex; align-items: center; justify-content: center;">ST</div>
+              <div>
+                <div style="font-weight: 700; font-size: 0.9rem;">IT Student Lead</div>
+                <div style="font-size: 0.75rem; color: #16A34A; font-weight: 600;">🎓 IT Student Lead</div>
+              </div>
+            </div>
+            <button class="btn-primary" style="padding: 6px 12px; font-size: 0.75rem;">Login as Student</button>
+          </div>
+
+        </div>
+
+        <form id="login-form">
+          <div class="form-group">
+            <label for="login-email">Email Address</label>
+            <input type="email" id="login-email" class="form-control" placeholder="e.g. hod.it@kccoe.edu.in" value="hod.it@kccoe.edu.in" required>
+          </div>
+          <div class="form-group">
+            <label for="login-password">Password</label>
+            <input type="password" id="login-password" class="form-control" value="password123" required>
+          </div>
+          <button type="submit" class="btn-primary" style="width: 100%; justify-content: center;">Log In</button>
+        </form>
+      </div>
+    </div>
+  </div>
+
+  <!-- ADD NEW FACILITY / EQUIPMENT MODAL (For HOD, Faculty, Lab Asst) -->
+  <div class="modal-overlay" id="add-facility-modal">
+    <div class="modal-card" style="max-width: 540px;">
+      <div class="modal-header" style="background-color: var(--color-primary);">
+        <h3>🏫 Add New IT Department Facility / Equipment</h3>
+        <button class="close-btn" onclick="app.closeAddFacilityModal()">&times;</button>
+      </div>
+      <form id="add-facility-form">
+        <div class="modal-body">
+          
+          <div class="form-group">
+            <label for="facility-name">Facility / Equipment Name *</label>
+            <input type="text" id="facility-name" class="form-control" placeholder="e.g. Data Analytics & Cloud Lab 304" required>
+          </div>
+
+          <div class="form-row">
+            <div class="form-group">
+              <label for="facility-category">Category *</label>
+              <select id="facility-category" class="form-control" required>
+                <option value="SPECIALIZED_LAB">Specialized IT Lab</option>
+                <option value="PROJECTOR">Auditorium & 4K Projector</option>
+                <option value="WORKSTATION">GPU Workstation Node</option>
+                <option value="VR_AR_KIT">VR / AR Hardware Kit</option>
+                <option value="SMARTBOARD">Interactive IT Smartboard</option>
+              </select>
+            </div>
+
+            <div class="form-group">
+              <label for="facility-capacity">Capacity (Persons)</label>
+              <input type="number" id="facility-capacity" class="form-control" value="40" min="1" max="500" required>
+            </div>
+          </div>
+
+          <div class="form-group">
+            <label for="facility-location">Room / Campus Location *</label>
+            <input type="text" id="facility-location" class="form-control" placeholder="e.g. Main Building - 3rd Floor, Room 304 (IT Dept, KCCOE)" required>
+          </div>
+
+          <div class="form-group">
+            <label for="facility-specifications">Hardware / Technical Specifications</label>
+            <input type="text" id="facility-specifications" class="form-control" placeholder="e.g. 40 High-Spec Core i7 Terminals, Dual Displays, 1Gbps Fiber LAN">
+          </div>
+
+          <div class="form-group">
+            <label for="facility-description">Description & Details</label>
+            <textarea id="facility-description" class="form-control" rows="3" placeholder="Describe laboratory capabilities, available software licenses, and purpose..."></textarea>
+          </div>
+
+        </div>
+        <div class="modal-footer">
+          <button type="button" class="btn-secondary" onclick="app.closeAddFacilityModal()">Cancel</button>
+          <button type="submit" class="btn-primary">Add Facility to IT Catalog</button>
+        </div>
+      </form>
+    </div>
+  </div>
+
+  <!-- NEW RESERVATION MODAL -->
+  <div class="modal-overlay" id="reservation-modal">
+    <div class="modal-card">
+      <div class="modal-header">
+        <h3>Reserve KCCOE IT Lab / Equipment</h3>
+        <button class="close-btn" onclick="app.closeReservationModal()">&times;</button>
+      </div>
+      <form id="reservation-form">
+        <div class="modal-body">
+
+          <!-- Real-Time Conflict Alert -->
+          <div class="conflict-alert" id="modal-conflict-alert">
+            <svg fill="none" stroke="currentColor" width="20" height="20" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M12 9v2m0 4h.01m-6.938 4h13.856c1.54 0 2.502-1.667 1.732-3L13.732 4c-.77-1.333-2.694-1.333-3.464 0L3.34 16c-.77 1.333.192 3 1.732 3z"/></svg>
+            <div id="modal-conflict-message">Time slot is already booked for this resource!</div>
+          </div>
+
+          <div class="form-group">
+            <label for="form-resource-id">Select KCCOE IT Facility / Equipment *</label>
+            <select id="form-resource-id" class="form-control" required>
+              <!-- Dynamically populated options -->
+            </select>
+          </div>
+
+          <div class="form-row">
+            <div class="form-group">
+              <label for="form-start-time">Start Time *</label>
+              <input type="datetime-local" id="form-start-time" class="form-control" required>
+            </div>
+
+            <div class="form-group">
+              <label for="form-end-time">End Time *</label>
+              <input type="datetime-local" id="form-end-time" class="form-control" required>
+            </div>
+          </div>
+
+          <div class="form-group">
+            <label for="form-purpose">Purpose / Project / Event Details *</label>
+            <textarea id="form-purpose" class="form-control" rows="3" placeholder="Specify IT class demo, B.E. Capstone project, or workshop purpose..." required></textarea>
+          </div>
+
+          <div class="form-group">
+            <label for="form-attendees">Estimated Attendees</label>
+            <input type="number" id="form-attendees" class="form-control" value="10" min="1" max="200">
+          </div>
+
+        </div>
+        <div class="modal-footer">
+          <button type="button" class="btn-secondary" onclick="app.closeReservationModal()">Cancel</button>
+          <button type="submit" class="btn-primary">Submit Request</button>
+        </div>
+      </form>
+    </div>
+  </div>
+
+  <!-- REJECTION REASON MODAL -->
+  <div class="modal-overlay" id="rejection-modal">
+    <div class="modal-card" style="max-width: 440px;">
+      <div class="modal-header" style="background-color: var(--color-danger);">
+        <h3>Reject Reservation Request</h3>
+        <button class="close-btn" onclick="app.closeRejectionModal()">&times;</button>
+      </div>
+      <div class="modal-body">
+        <p style="font-size: 0.88rem; margin-bottom: 14px;">Provide a reason for rejecting this request:</p>
+        <textarea id="rejection-reason-input" class="form-control" rows="3" placeholder="e.g. Scheduled IT Maintenance or University Examination in progress..."></textarea>
+      </div>
+      <div class="modal-footer">
+        <button type="button" class="btn-secondary" onclick="app.closeRejectionModal()">Cancel</button>
+        <button type="button" class="btn-reject" id="btn-confirm-reject">Confirm Rejection</button>
+      </div>
+    </div>
+  </div>
+
+  <!-- Toast Notification Container -->
+  <div class="toast-container" id="toast-container"></div>
+
+  <!-- Script -->
+  <script src="js/app.js"></script>
+</body>
+</html>

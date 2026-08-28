@@ -1,0 +1,21 @@
+target/
+!.mvn/wrapper/maven-wrapper.jar
+!target/classes/architecture.json
+!target/classes/architecture.png
+
+# IDE Files
+.idea/
+*.iml
+.classpath
+.project
+.settings/
+.vscode/
+
+# Logs & Temp files
+*.log
+*.tmp
+.DS_Store
+Thumbs.db
+
+# OS Generated
+[Dd]esktop.ini

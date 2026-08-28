@@ -1,0 +1,7 @@
+services:
+  - type: web
+    name: smart-classroom-reservation-system
+    env: docker
+    plan: free
+    branch: main
+    autoDeploy: true

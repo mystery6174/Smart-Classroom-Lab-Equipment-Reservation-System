@@ -5,6 +5,11 @@
 
 ---
 
+### 🌐 Live Production URL
+🔗 **[https://smart-classroom-lab-equipment.onrender.com](https://smart-classroom-lab-equipment.onrender.com)**
+
+---
+
 ## 🌟 Key Features
 
 - **📱 Dynamic Dashboard**: Live overview of lab equipment availability, booking statistics, and recent activity.
@@ -24,15 +29,14 @@
 
 - **Backend**: Java 21, Spring Boot 3, Spring Data JPA, H2 In-Memory Database
 - **Frontend**: HTML5, Vanilla JavaScript, Modern Responsive CSS3 (Flexbox & CSS Grid)
-- **Build Tool**: Maven (`mvnw`)
+- **Build Tool & Container**: Maven (`mvnw`), Docker, Render Cloud Deployment
 
 ---
 
 ## 🚀 Getting Started
 
-### Prerequisites
-- **JDK 21** or later installed
-- **Git** installed
+### Access Online
+Simply click the live URL: **[https://smart-classroom-lab-equipment.onrender.com](https://smart-classroom-lab-equipment.onrender.com)**
 
 ### Run Locally
 
@@ -82,8 +86,10 @@
 │   ├── repository/                        # JPA Repositories
 │   └── service/Services.java              # Business Logic Services
 ├── src/main/resources/
-│   ├── application.properties             # App Config (Port 8095)
+│   ├── application.properties             # App Config
 │   └── static/                            # Frontend Assets (HTML, CSS, JS)
+├── Dockerfile                             # Cloud Deployment Container Spec
+├── render.yaml                            # Render.com Blueprint Spec
 ├── pom.xml                                # Maven Dependencies
 └── README.md                              # Documentation
 ```
